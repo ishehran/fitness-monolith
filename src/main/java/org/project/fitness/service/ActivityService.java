@@ -1,6 +1,5 @@
 package org.project.fitness.service;
 
-import org.jspecify.annotations.Nullable;
 import org.project.fitness.dto.ActivityDTO;
 import org.project.fitness.model.Activity;
 import org.project.fitness.model.ActivityType;
@@ -10,9 +9,7 @@ import org.project.fitness.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
-
-import static java.util.stream.Collectors.toList;
+import java.util.stream.Collectors;
 
 @Service
 public class ActivityService {
@@ -40,10 +37,11 @@ public class ActivityService {
         return mapToActivityResponse(savedActivity);
     }
 
-    public List<ActivityDTO> getAllActivities() {
-        return activityRepository.findAll().stream()
+    public List<ActivityDTO> getUserActivities(String userId) {
+        List<Activity> activities = activityRepository.findByUserId(userId);
+        return activities.stream()
                 .map(this::mapToActivityResponse)
-                .collect(toList());
+                .collect(Collectors.toList());
     }
 
     private ActivityDTO mapToActivityResponse(Activity savedActivity) {
